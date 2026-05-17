@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Memory Book</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #ffb6c1;
+}
+
+/* HOME */
+.home {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #ff4d6d;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* BOOK VIEW */
+.viewer {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+/* OPEN BOOK */
+.book {
+    width: 360px;
+    background: black;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+
+/* MEDIA BOX (SQUARE MEDIUM) */
+.media {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: none;
+}
+
+/* TEXT (STATIC) */
+.textbox {
+    background: rgba(0,0,0,0.85);
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgmusic" loop>
+    <source src="song.mp3.mp3" type="audio/mp3">
+</audio>
+
+<!-- HOME -->
+<div class="home" id="home">
+    <div class="btn" onclick="openBook()">📘 Open Book</div>
+</div>
+
+<!-- VIEWER -->
+<div class="viewer" id="viewer">
+
+    <div class="book">
+
+        <!-- MEDIA (20 IMAGES) -->
+        <img class="media" src="image1.jpeg">
+        <img class="media" src="image2.jpeg">
+        <img class="media" src="image3.jpeg">
+        <img class="media" src="image4.jpeg">
+        <img class="media" src="image5.jpeg">
+
+        <img class="media" src="image6.jpeg">
+        <img class="media" src="image7.jpeg">
+        <img class="media" src="image8.jpeg">
+        <img class="media" src="image9.jpeg">
+        <img class="media" src="image10.jpeg">
+
+        <img class="media" src="image11.jpeg">
+        <img class="media" src="image12.jpeg">
+        <img class="media" src="image13.jpeg">
+        <img class="media" src="image14.jpeg">
+        <img class="media" src="image15.jpeg">
+
+        <img class="media" src="image16.jpeg">
+        <img class="media" src="image17.jpeg">
+        <img class="media" src="image18.jpeg">
+        <img class="media" src="image19.jpeg">
+        <img class="media" src="image20.jpeg">
+
+        <!-- 5 VIDEOS (MUTED) -->
+        <video class="media" src="video1.mp4" muted></video>
+        <video class="media" src="video2.mp4" muted></video>
+        <video class="media" src="video3.mp4" muted></video>
+        <video class="media" src="video4.mp4" muted></video>
+        <video class="media" src="video5.mp4" muted></video>
+
+        <!-- TEXT (DO NOT CHANGE) -->
+        <div class="textbox">
+            <p>You are my memory I never said out loud.</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+let media = document.querySelectorAll(".media");
+let index = 0;
+let timer;
+let music = document.getElementById("bgmusic");
+
+/* OPEN BOOK */
+function openBook() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("viewer").style.display = "flex";
+
+    // 🎵 MUSIC START
+    music.volume = 0.5;
+    music.play().catch(()=>{});
+
+    showSlide(0);
+}
+
+/* SHOW SLIDE */
+function showSlide(i) {
+
+    media.forEach(m => {
+        m.style.display = "none";
+        if (m.tagName === "VIDEO") {
+            m.pause();
+            m.currentTime = 0;
+        }
+    });
+
+    let current = media[i];
+    current.style.display = "block";
+
+    // 🎥 VIDEO HANDLING
+    if (current.tagName === "VIDEO") {
+        current.muted = true;
+        current.play().catch(()=>{});
+        timer = setTimeout(nextSlide, 3000);
+    } else {
+        timer = setTimeout(nextSlide, 3000);
+    }
+
+    index = i;
+}
+
+/* NEXT SLIDE */
+function nextSlide() {
+    index++;
+    if (index >= media.length) index = 0;
+    showSlide(index);
+}
+
+</script>
+
+</body>
+</html>
